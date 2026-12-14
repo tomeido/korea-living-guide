@@ -1,0 +1,54 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한 사람의 집 · 36개월 계산기</title>
+<style>*{box-sizing:border-box}body{background:#f2f3ed;color:#162f35;margin:0;font:16px/1.65 'Malgun Gothic',sans-serif}main,header>div{max-width:1150px;margin:auto;padding:24px}header{background:#103137;color:white}small{color:#39726a;font-weight:700;letter-spacing:.05em}header small{color:#a4e3ce}h1{margin:8px 0;line-height:1.3}h2{font-size:19px}p{margin:8px 0}select,button,input{font:inherit;border:1px solid #aebfba;border-radius:6px;padding:8px;background:white;color:#16373a}input{width:120px;text-align:right}button{background:#116959;color:white;cursor:pointer}section{display:grid;gap:14px;grid-template-columns:1fr 1fr}article,details{border:1px solid #dae1dc;background:white;border-radius:12px;padding:18px;margin-bottom:14px}summary{cursor:pointer;font-weight:bold}label{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:10px 0}aside{position:sticky;top:12px;align-self:start}#metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px}#metrics div{background:#eef4ef;border-radius:6px;padding:8px;font-size:14px}b{display:block;font-size:19px}#metrics div:nth-child(6){background:#174746;color:white}strong{color:#d9ef9c}#bar{height:14px;display:flex;border-radius:8px;overflow:hidden}#bar i{background:#11806c}#bar i+i{background:#e19b4e}footer{padding:12px 0;color:#455b58;font-size:14px}#warn{color:#ad392a}button,select{margin:5px 0} @media(max-width:780px){section{display:flex;flex-direction:column-reverse}aside{position:static;width:100%}main,header>div{padding:14px}h1{font-size:25px}article,details{padding:12px}label{font-size:14px}input{width:102px}b{font-size:17px}}@media print{aside{position:static}article,details{break-inside:avoid}}</style>
+<header><div><small>한 사람의 집　 /　 2026.12</small><h1>36개월 동안 얼마가 들까요?</h1><p>주택과 이동 수단을 고른 뒤 실제 견적을 넣으세요. 금액은 <strong>만 원</strong> 단위입니다. 원으로 표기한 단가는 예외입니다.</p></div></header>
+<main><article><select id="home" aria-label="거주 유형"></select> <select id="mode" aria-label="이동 수단"></select> <button id="reset">기본값 복원</button> <button id="save">결과 CSV 저장</button>
+<div><select id="town" aria-label="지역별 보증금과 월세"><option value="">원룸에 지역 중앙값 적용</option></select> <button id="walk">도보 생활 예시</button></div><p>지역 선택 시 원룸의 보증금·월세를 각각의 중앙값으로 설정합니다. 실제 계약 조건은 개별 매물에서 확인하세요.</p><p>유형을 바꾸면 해당 분야만 초기화합니다. 브라우저를 닫으면 입력값은 사라집니다.</p></article>
+<section><div id="fields"></div><aside><article><small>예산 비교　 /　 만 원</small><h2 id="title"></h2><div id="metrics" aria-live="polite"></div><p id="warn"></p>
+<p id="share"></p><div id="bar"><i></i><i></i></div><p id="ref"></p></article></aside></section>
+<footer><b>계산 기준</b>준비금은 첫 월세 전 보증금과 일시금입니다. 총지출에는 보증금과 종료비, 경유 시 두 번째 보증금도 포함합니다. 순비용은 보증금 전액 반환을 가정해 빼고 보유차 현재 가치를 더한 뒤 매각 대금을 뺍니다. 보유지의 기존 토지가액은 양쪽에서 제외합니다. 겨울 항목은 평균 열비용을 대체합니다. 20% 상승은 보증금을 제외한 지출에 적용합니다. 식비는 별도이며 이자·의료비·의류비는 제외합니다. 지원주택은 이전 후 월세만 바뀌며 추가 현금은 보증금 반환 전 기준입니다. 수입·매각이 불확실하면 예상 매각액에 0을 넣으세요. 계산 예시는 현장 견적과 다를 수 있습니다.</footer></main>
+<script>
+const homes=['소형 원룸','농촌 빈집','지원주택 경유','토지 임차 + 신설','토지 매입 + 신설','보유지 신설'],modes=['전기자전거','전기스쿠터','보유 승용차','중고 경차','버스 + 택시'];
+const vals={
+'주거 · 일시금':[
+['dep','처음 보증금', [200,100,100,200,0,0]],['land','토지 구입',[0,0,0,0,1000,0]],['core','주택 본체',[0,0,0,4400,4400,4400]],['work','기초·설계·운송·세금 등',[0,0,0,900,960,900]],['line','전기·수도·오수 공사',[0,0,0,500,500,500]],['setup','이사·중개·수리·가구',[50,180,50,80,80,80]],['safe','안전·예비전원',[13.4]],['install','인터넷 개통',[3.6]],['end','종료·철거비',[0,0,0,300,0,0]],['resale','토지·주택 순매각액',[0,0,0,1320,3100,2200]]],
+'주거 · 월 지출':[
+['rent','월세·지료',[30,20,10,10,0,0]],['fee','관리·유지·세금 적립',[4,3,4,5,5,5]],['power','일반 전기',[1.008]],['water','상하수도',[0.492]],['net','인터넷',[2.2]],['phone','휴대폰',[1.4]],['heat','냉난방·온수·추가 취사 평균',[5,9,5,6,6,6]],['winter','한겨울 열비용',[12,22,12,14,14,14]],['food','식비 별도',[30]]],
+'지원주택 퇴거 후 · 경유안 전용':[
+['term','첫집 개월 수',[12]],['newdep','둘째 보증금',[200]],['newrent','둘째 월세',[30]],['move','이전·재개통비',[60]]],
+'이동 · 일시금과 월 지출':[
+['buy','구입·등록·안전장비',[92,504,0,550,0]],['now','보유차 현재 가치',[0,0,600,0,0]],['sell','36개월 뒤 차값',[20,170,350,300,0]],['fixed','월 보험·세금·주차',[0,3,8,6,0]],['maint','월 정비·배터리 적립',[1.5,2.5,5,4,0]],['backup','월 악천후 대체 교통',[2,2,0,0,2]],['km','편도 거리 km',[5]],['trips','월 왕복 횟수',[20]],['wh','충전 Wh/km (손실 포함)',[12,45,0,0,0]],['electric','원/kWh',[151]],['eff','연비 km/L',[0,0,12,15,0]],['gas','휘발유 원/L',[1840]],['bus','편도 요금 원',[0,0,0,0,1500]]]}
+function defaults(h,m){let x={};for(let [g,fs] of Object.entries(vals))for(let [k,l,a] of fs)x[k]=a[g.startsWith('이동')?m:h]??a[0];return x}
+function calc(h,x){
+const t=h===2?Math.min(36,x.term):36, km=x.km*2*x.trips,
+drive=(km*(x.wh*x.electric/1000+(x.eff?x.gas/x.eff:0))+x.bus*x.trips*2)/10000,
+v=drive+x.fixed+x.maint+x.backup, run=x.fee+x.power+x.water+x.net+x.phone+x.heat,
+base=x.land+x.core+x.work+x.line+x.setup+x.safe+x.install+x.buy,
+month=run+v+x.rent,avg=(month*t+(run+v+x.newrent)*(36-t))/36,
+cost=base+avg*36+x.end+(t<36?x.move:0),gross=cost+x.dep+(t<36?x.newdep:0),
+credit=x.resale+x.sell, net=cost+x.now-credit;
+return {start:base+x.dep,month,avg,winter:month+x.winter-x.heat,gross,net,stress:cost*1.2+x.now-credit,food:net+x.food*36,drive,v,transport:v*36+x.buy+x.now-x.sell,extra:t<36?x.newdep+x.move:0}}
+const fmt=n=>Number(n.toFixed(2)).toLocaleString('ko-KR',{maximumFractionDigits:2});
+const labels={start:'입주 준비금',month:'첫집 월 지출',avg:'월평균 경상비',winter:'첫집 겨울 한 달',gross:'36개월 총지출',net:'36개월 순비용',stress:'비용 20% 상승',food:'식비 포함 순비용',drive:'월 에너지·승차비',v:'월 이동비 합계',transport:'이동 순비용 3년',extra:'이사 때 추가 현금'};
+const $=s=>document.getElementById(s);let h=0,m=0,x=defaults(0,0);
+for(const [id,arr] of [['home',homes],['mode',modes]])arr.forEach((a,i)=>$(id).add(new Option(a,i)));
+function fields(){
+$('fields').innerHTML='';for(const [g,fs] of Object.entries(vals)){
+if(g.startsWith('지원')&&h!==2)continue;
+const box=document.createElement('details');box.open=true;box.innerHTML='<summary>'+g+'</summary>';
+for(const [k,l] of fs){const a=document.createElement('label');a.textContent=l;const el=document.createElement('input');el.type='number';el.step=k==='term'?'1':'any';el.min=k==='term'?1:0;if(k==='term')el.max=36;el.value=x[k];el.id=k;el.required=true;el.oninput=()=>{x[k]=el.valueAsNumber;paint()};a.append(el);box.append(a)}$('fields').append(box)}paint()}
+function paint(){
+$('title').textContent=homes[h]+' / '+modes[m];
+let bad=document.querySelector('input:invalid')||((m===2||m===3)&&x.eff<=0);
+$('warn').textContent=bad?'빈칸·음수·기간(1~36)·차량 연비를 확인하세요.':'';
+$('save').disabled=!!bad;if(bad){$('metrics').innerHTML='';$('bar').hidden=true;$('bar').style.display='none';$('ref').textContent=$('share').textContent='';return}
+const y=calc(h,x);$('metrics').innerHTML=Object.keys(labels).map(k=>'<div>'+labels[k]+'<b>'+fmt(y[k])+'</b></div>').join('');
+let a=100*y.v/(y.avg||1);$('share').textContent='월 경상비 중 주거 '+fmt(100-a)+'% · 이동 '+fmt(a)+'%';$('bar').hidden=false;$('bar').style.display='flex';$('bar').children[0].style.width=100-a+'%';$('bar').children[1].style.width=a+'%';
+if(!y.avg){$('share').textContent='월 지출 없음';$('bar').style.display='none'}const delta=y.net-calc(0,defaults(0,0)).net;$('ref').textContent='기본 원룸 + 전기자전거 대비 3년 순비용 '+(delta>0?'+':'')+fmt(delta)+'만 원'}
+function change(moving){h=+$('home').value;m=+$('mode').value;let d=defaults(h,m);for(const [g,fs] of Object.entries(vals))if(g.startsWith('이동')===moving)for(const [k] of fs)x[k]=d[k];fields()}
+$('home').onchange=()=>change(false);$('mode').onchange=()=>change(true);$('reset').onclick=()=>{x=defaults(h,m);fields()};
+$('save').onclick=()=>{let y=calc(h,x),s='\ufeff'+homes[h]+','+modes[m]+'\n항목,값(금액 만원)\n';for(const fs of Object.values(vals))for(let [k,l] of fs)if($(k))s+=l+','+x[k]+'\n';for(let k in labels)s+=labels[k]+','+y[k].toFixed(4)+'\n';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='budget.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};fields()
+const towns=[["구미시", 200.0, 28.0], ["군산시", 200.0, 29.0], ["당진시", 300.0, 30.0], ["통영시", 300.0, 30.0], ["상주시", 300.0, 30.0], ["김제시", 200.0, 32.0], ["김해시", 300.0, 32.0], ["양산시", 300.0, 32.0], ["거제시", 200.0, 33.0], ["공주시", 100.0, 35.0], ["익산시", 200.0, 35.0], ["경주시", 200.0, 35.0], ["진주시", 300.0, 35.0], ["충주시", 300.0, 35.0], ["포항시남구", 300.0, 35.0], ["논산시", 300.0, 35.0], ["사천시", 300.0, 35.0], ["목포시", 300.0, 35.0], ["정읍시", 300.0, 35.0], ["홍성군", 300.0, 35.0], ["완주군", 300.0, 35.0], ["성주군", 300.0, 35.0], ["문경시", 500.0, 35.0], ["연천군", 500.0, 35.0], ["금산군", 500.0, 35.0], ["청도군", 500.0, 35.0], ["괴산군", 500.0, 35.0], ["의성군", 750.0, 35.0], ["제천시", 300.0, 36.0], ["영동군", 300.0, 36.0], ["영덕군", 500.0, 36.0], ["동해시", 200.0, 37.0], ["영주시", 300.0, 37.0], ["순천시", 200.0, 38.0], ["여수시", 200.0, 38.0], ["보령시", 300.0, 38.0], ["진천군", 300.0, 38.0], ["남원시", 300.0, 38.0], ["인제군", 500.0, 38.0], ["포천시", 500.0, 39.0], ["삼척시", 100.0, 40.0], ["예천군", 200.0, 40.0], ["춘천시", 300.0, 40.0], ["아산시", 300.0, 40.0], ["원주시", 300.0, 40.0], ["서산시", 300.0, 40.0], ["안동시", 300.0, 40.0], ["음성군", 300.0, 40.0], ["청양군", 300.0, 40.0], ["부여군", 300.0, 40.0], ["밀양시", 500.0, 40.0], ["동두천시", 500.0, 40.0], ["가평군", 500.0, 40.0], ["강화군", 500.0, 40.0], ["안성시", 300.0, 41.0], ["나주시", 300.0, 41.0], ["서귀포시", 200.0, 42.0], ["여주시", 300.0, 42.0], ["속초시", 300.0, 42.0], ["태백시", 200.0, 43.0], ["강릉시", 300.0, 43.0], ["김천시", 300.0, 43.0], ["강진군", 500.0, 43.0], ["이천시", 500.0, 45.0], ["양평군", 500.0, 45.0], ["고흥군", 500.0, 45.0], ["제주시", 200.0, 47.0], ["평택시", 300.0, 49.0], ["파주시", 500.0, 50.0]];
+towns.forEach(([l,d,r],j)=>$('town').add(new Option(l+' · '+d+' / '+r,j)));
+$('town').onchange=()=>{if($('town').value==='')return;let [l,d,r]=towns[+$('town').value];$('home').value='0';change(false);x.dep=d;x.rent=r;fields();$('town').value=''};
+$('walk').onclick=()=>{$('home').value='0';$('mode').value='4';h=0;m=4;x={...defaults(0,4),dep:50,rent:18,trips:0};fields()};
+</script></html>
