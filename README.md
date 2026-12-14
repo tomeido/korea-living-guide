@@ -1,5 +1,9 @@
 # 한 사람의 집
 
+> **재난으로 전기와 수도가 멈춘 상황**을 준비한다면 [산촌의 하루](offgrid/README.md)부터 보세요. 태양광 충전대와 중력 여과기 조립, 빗물 분리, 사흘 시험 절차가 있습니다. [26쪽 별책 PDF](offgrid/field-guide.pdf) · [오프라인 자립 계산기 저장](https://github.com/tomeido/korea-living-guide/raw/main/offgrid/index.html)
+
+## 평상시의 거주 비용
+
 **한국에서 1인이 사계절 거주할 때, 집과 이동 수단을 함께 골라 3년간 얼마를 쓸지 계산하는 안내서입니다.** 2026년 12월 15일 조사 기준입니다.
 
 [50쪽 PDF](output/pdf/korea-living-guide.pdf) · [계산기 다운로드](https://github.com/tomeido/korea-living-guide/raw/main/calculator/index.html) · [현장 점검표](checklist/visit.md) · [조사 자료](SOURCES.md)
