@@ -1,4 +1,34 @@
-# 한 사람의 집
+# 산촌의 하루
+
+**[웹 안내서 열기](https://tomeido.github.io/korea-living-guide/)　·　[지금 재난 대처](https://tomeido.github.io/korea-living-guide/#now)　·　[혼자 살 산촌집 준비](https://tomeido.github.io/korea-living-guide/#life)**
+
+전기와 수도가 없는 산촌집에서 한 사람이 사계절을 보내려면 무엇을 준비해야 할까요? 위급할 때 볼 행동표와 평소에 하나씩 시험할 자립 설비를 모았습니다. 로그인과 유료 구독 없이 쓸 수 있습니다.
+
+[![산촌의 하루 · 태양광 패널과 물통을 갖춘 산속 작은 집](guide/art/share.jpg)](https://tomeido.github.io/korea-living-guide/)
+
+> 위험하면 안전한 곳에서 **119**에 신고하세요. 경찰은 **112**입니다. 재난문자와 현장 지시를 먼저 따르세요. 이 안내서는 실시간 경보를 제공하지 않습니다.
+
+| 지금 할 일 | 바로 가기 |
+|---|---|
+| **위급할 때** | [상황별 행동 11종과 듣기](https://tomeido.github.io/korea-living-guide/#now) · [한 장 인쇄](guide/print/first.pdf) |
+| **준비하기** | [24시간·72시간·7일·30일 준비표](https://tomeido.github.io/korea-living-guide/#pack) · [세 단계 비용](guide/chapters/start.md) |
+| **장소 정하기** | [집과 땅 확인](guide/chapters/land.md) · [두 집 비교](https://tomeido.github.io/korea-living-guide/#sites) · [6·10·15평 배치](guide/chapters/inside.md) |
+| **전기와 물** | [태양광](guide/chapters/energy.md) · [물통과 정수](guide/chapters/safe-water.md) · [여섯 지역 3년 시험](https://tomeido.github.io/korea-living-guide/#sim) |
+| **생활 꾸리기** | [난방·온수](guide/chapters/winter.md) · [냉장·식량·화장실](guide/chapters/food.md) · [노트북·인터넷·여가](guide/chapters/signal.md) |
+| **얼마가 들까** | [산촌집과 이동수단 25가지 조합](https://tomeido.github.io/korea-living-guide/#cost) · [자료·계산식·한계](guide/chapters/method.md) |
+
+## 저장하고 인쇄하기
+
+- **인터넷 없이**　[읽기판 ZIP](https://tomeido.github.io/korea-living-guide/guide/reading.zip)과 [영상 포함 ZIP](https://tomeido.github.io/korea-living-guide/guide/complete.zip) 중 하나만 받으세요. 압축을 모두 풀고 첫 폴더의 **index.html**을 엽니다. [브라우저에 바로 저장하기](https://tomeido.github.io/korea-living-guide/#save)도 가능합니다.
+- **종이에**　[비상 행동표 1쪽](guide/print/first.pdf) · [전기와 물 자립 수첩 12쪽](guide/print/systems.pdf) · [조용한 산촌집 설계 수첩 10쪽](guide/print/home.pdf)
+- **소리와 그림으로**　[한국어 영상 6편과 대본](https://tomeido.github.io/korea-living-guide/#films) · [GitHub에서 바로 읽기](guide/README.md)
+
+2026년 12월 15일 확인. 현장 조사와 설비 견적은 집마다 다릅니다. [수정 기록과 검증 방법](tools/README.md) · [오류 알리기](https://github.com/tomeido/korea-living-guide/issues/new)　공개 글에는 개인 주소와 연락처를 적지 마세요.
+
+---
+
+<!-- ORIGINAL -->
+## 한 사람의 집
 
 > **재난으로 전기와 수도가 멈춘 상황**을 준비한다면 [산촌의 하루](offgrid/README.md)부터 보세요. 태양광 충전대와 중력 여과기 조립, 빗물 분리, 사흘 시험 절차가 있습니다. [26쪽 별책 PDF](offgrid/field-guide.pdf) · [오프라인 자립 계산기 저장](https://github.com/tomeido/korea-living-guide/raw/main/offgrid/index.html)
 

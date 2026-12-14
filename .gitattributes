@@ -1,0 +1,15 @@
+*.mp4 binary
+*.mp3 binary
+*.pdf binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.zip binary
+/guide/**/*.svg text eol=lf
+/guide/**/*.vtt text eol=lf
+/guide/**/*.md text eol=lf
+/guide/*.js text eol=lf
+/guide/*.css text eol=lf
+/tools/* text eol=lf
+/index.html text eol=lf
+/sw.js text eol=lf
