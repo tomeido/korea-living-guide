@@ -1,6 +1,6 @@
 /* Template for tools/package.py. Never intercept another project on this host. */
 const NAME='korea-living-guide-v3-';
-const CACHE=NAME+'64da209d2493aa59';
+const CACHE=NAME+'48e0ebb4f1e3ae95';
 const URLS=[
  "calculator/index.html",
  "data/costs.csv",
@@ -82,6 +82,19 @@ const OPTIONAL=[
  "offgrid/field-guide.pdf",
  "output/pdf/korea-living-guide.pdf"
 ];
+const HASHES={
+ "guide/films/food.mp4": "ba77fc1ac242100b8892c44d9dc7a5ce54a3fac329edbac4dc6e2e62e5294826",
+ "guide/films/help.mp4": "fe0dde6e06e70ef9d5634a4d08948c9ffc1e67bf5e6f8c007118b873fe2fa5c2",
+ "guide/films/power.mp4": "635370eb95810a61aae113b52053ea4aa77e8f97f6ec723ab0ab92f7bb5e20e9",
+ "guide/films/room.mp4": "db72b831d754ebaa48eebf96626e97f3bfe6b45b94d8243de66319c2d197e7b0",
+ "guide/films/site.mp4": "cf7caf23f4c1e7252761073d50184abd7d40829ee43baeb0d5a2ac330f9fc9fc",
+ "guide/films/water.mp4": "93c8f52cfdad161289101a5f23e8fd3510acf4079dcea1a82d5c6ce1abf55f6f",
+ "guide/print/first.pdf": "878ecc233a7d9e7a6000051e229c5724889fbdf0624a0a88a6b955128f419444",
+ "guide/print/home.pdf": "50bc0a4af19fbcb5a24f9897ffe09a1b9a1b027a357f0d155e63d40598f8ce4e",
+ "guide/print/systems.pdf": "9786816bfa9b1f29e28b8578c81f03a8012600d5b18c70ca4aaf8bdc8f0fd25e",
+ "offgrid/field-guide.pdf": "a9ebac398d61b0dc9082c49c4e457833747818335c9fdaa2f94ed3c18ed9614f",
+ "output/pdf/korea-living-guide.pdf": "7947e0d12417474ccd00cc88e0a2fb9d975eb43481e2f2d41eac335548cb287f"
+};
 const absolute=p=>new URL(p,self.registration.scope).href;
 const ASSETS=new Set([...URLS,...OPTIONAL].map(absolute));
 self.addEventListener('install',event=>{
@@ -93,9 +106,24 @@ self.addEventListener('install',event=>{
   await self.skipWaiting();
  })());
 });
+// Preserve the visitor's offline choice across text-only revisions.
+// Copy only matching published assets. Never fetch optional files in the background.
+async function copySavedMedia(key){
+ const older=await caches.open(key),latest=await caches.open(CACHE);
+ for(const path of OPTIONAL){
+  const url=absolute(path),stored=await older.match(url);
+  if(!stored||stored.status!==200||await latest.match(url))continue;
+  const hash=await crypto.subtle.digest('SHA-256',await stored.clone().arrayBuffer());
+  const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex===HASHES[path])await latest.put(url,stored);
+ }
+}
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
-  for(const key of await caches.keys())if(key.startsWith(NAME)&&key!==CACHE)await caches.delete(key);
+  for(const key of await caches.keys())if(key.startsWith(NAME)&&key!==CACHE){
+   try{await copySavedMedia(key)}catch{ /* Storage can be unavailable. Leave core instructions accessible. */ }
+   await caches.delete(key);
+  }
   await self.clients.claim();
  })());
 });

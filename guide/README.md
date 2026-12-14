@@ -142,7 +142,7 @@
 
 ## 평소에 읽을 글
 
-[세 가지 예산](chapters/start.md) · [집 고르기](chapters/land.md) · [발전](chapters/energy.md) · [식수와 빗물](chapters/safe-water.md) · [겨울](chapters/winter.md) · [평면도](chapters/inside.md) · [식량](chapters/food.md) · [통신과 취미](chapters/signal.md) · [자료와 방법](chapters/method.md)
+[사흘 사용 기록](https://tomeido.github.io/korea-living-guide/#trial) · [시간별 전기와 물](https://tomeido.github.io/korea-living-guide/#sim) · [세 가지 예산](chapters/start.md) · [집 고르기](chapters/land.md) · [발전](chapters/energy.md) · [식수와 빗물](chapters/safe-water.md) · [겨울](chapters/winter.md) · [평면도](chapters/inside.md) · [식량](chapters/food.md) · [통신과 취미](chapters/signal.md) · [자료와 방법](chapters/method.md)
 
 ## 처음 보는 사람을 위한 영상
 

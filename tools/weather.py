@@ -1,4 +1,4 @@
-"""Build the small, offline 2021–23 KST daily series. Python 3.10+. No API key."""
+"""Build the offline 2021–23 KST hourly solar and daily rain series. Python 3.10+. No API key."""
 import calendar
 import datetime as dt
 import html
@@ -65,18 +65,24 @@ def solar(station,lat,lon):
     days={}
     for rec in series:
         t=dt.datetime.strptime(rec['time'],'%Y%m%d:%H%M')+dt.timedelta(hours=9)
-        if t.year in YEARS: days.setdefault(t.date(),[]).append(rec['P'])
+        if t.year in YEARS:
+            hourly=days.setdefault(t.date(),[])
+            assert t.minute==30 and t.hour==len(hourly) and rec['P']>=0
+            hourly.append(rec['P'])
     assert len(days)==1095 and all(len(h)==24 for h in days.values())
-    return [round(sum(days[k])) for k in sorted(days)]
+    daily=[round(sum(days[k])) for k in sorted(days)]
+    hourly=[round(x*100) for k in sorted(days) for x in days[k]]
+    assert all(abs(sum(hourly[j*24:(j+1)*24])-n*100)<=51 for j,n in enumerate(daily))
+    return daily,hourly
 
 def main():
     out=[]
     for sn,name,lat,lon in PLACES:
-        p=solar(sn,lat,lon)
+        p,h=solar(sn,lat,lon)
         r=sum((rain(sn,name,y) for y in YEARS),[])
-        out.append(dict(station=sn,name=name,lat=lat,lon=lon,pv=p,mm10=r))
+        out.append(dict(station=sn,name=name,lat=lat,lon=lon,pv=p,mm10=r,pv100=h))
         print(name,'annual kWh/kWp, mm',[(round(sum(p[i:i+365])/1000),round(sum(r[i:i+365])/10,1)) for i in (0,365,730)],flush=True)
-    payload='// Daily KST 2021–23. Wh/kWp from EC JRC PVGIS, 0.1 mm from KMA. See guide/method.md\nwindow.WEATHER='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n'
+    payload='// KST 2021–23. EC JRC PVGIS daily Wh/kWp and hourly 0.01 Wh/kWp. KMA daily 0.1 mm. See guide/chapters/method.md\nwindow.WEATHER='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n'
     (ROOT/'guide'/'weather.js').write_bytes(payload.encode())
 
 if __name__=='__main__':

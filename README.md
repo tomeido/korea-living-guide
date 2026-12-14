@@ -13,9 +13,15 @@
 | **위급할 때** | [상황별 행동 11종과 듣기](https://tomeido.github.io/korea-living-guide/#now) · [한 장 인쇄](guide/print/first.pdf) |
 | **준비하기** | [24시간·72시간·7일·30일 준비표](https://tomeido.github.io/korea-living-guide/#pack) · [세 단계 비용](guide/chapters/start.md) |
 | **장소 정하기** | [집과 땅 확인](guide/chapters/land.md) · [두 집 비교](https://tomeido.github.io/korea-living-guide/#sites) · [6·10·15평 배치](guide/chapters/inside.md) |
-| **전기와 물** | [태양광](guide/chapters/energy.md) · [물통과 정수](guide/chapters/safe-water.md) · [여섯 지역 3년 시험](https://tomeido.github.io/korea-living-guide/#sim) |
+| **전기와 물** | [태양광](guide/chapters/energy.md) · [물통과 정수](guide/chapters/safe-water.md) · [여섯 지역 3년 시험](https://tomeido.github.io/korea-living-guide/#sim) · [사흘 사용 기록](https://tomeido.github.io/korea-living-guide/#trial) |
 | **생활 꾸리기** | [난방·온수](guide/chapters/winter.md) · [냉장·식량·화장실](guide/chapters/food.md) · [노트북·인터넷·여가](guide/chapters/signal.md) |
 | **얼마가 들까** | [산촌집과 이동수단 25가지 조합](https://tomeido.github.io/korea-living-guide/#cost) · [자료·계산식·한계](guide/chapters/method.md) |
+
+## 장비를 사기 전, 사흘만 재 보기
+
+[기록표](https://tomeido.github.io/korea-living-guide/#trial)에 매일 모은 전기와 쓴 전기, 새로 받은 안전수와 쓴 안전수, 청소수를 나눠 적습니다. 모르는 칸은 비워 둡니다. 지금 남은 양과 보급에 필요한 여유를 넣으면 전기와 물 중 며칠치가 먼저 소진되는지 비교할 수 있습니다. 기록은 이 브라우저에만 남습니다. [시험할 때 지킬 일](offgrid/trial.md)도 읽어 보세요.
+
+**전기를 언제 쓰는지도 중요합니다.** 대전 3년 모의시험에서 400W 패널과 300Wh 배터리로 노트북·통신을 매일 세 시간 쓰면, 낮에 쓸 때 전기가 부족한 날은 22일, 저녁에 쓰면 69일이었습니다. 하루 합계로만 계산하면 8일입니다. [시간별 가정과 한계](guide/chapters/method.md)를 확인하세요. 인쇄 수첩의 예시를 다시 계산할 때는 ‘하루 합계만’을 고릅니다.
 
 ## 저장하고 인쇄하기
 

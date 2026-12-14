@@ -28,8 +28,13 @@ function internal(src,from){
    if(src==='README.md'&&md.includes('<!-- ORIGINAL -->'))md=md.split('<!-- ORIGINAL -->')[1].trimStart().replace(/^## /,'# ');
    const title=md.match(/^# (.+)$/m)?.[1].trim()||key(src);
    if(lib[key(src)])throw Error(src);
+   let count=0;
    let html=marked.parse(md.replace(/^# (.+)$/m,'')).replace(/(src|href)="([^"]+)"/g,(m,k,s)=>k+'="'+internal(s,src)+'"')
-    .replace(/<table>/g,'<div class="table-wrap" tabindex="0" role="region" aria-label="표 · 좌우로 스크롤"><table>').replace(/<\/table>/g,'</table></div>')
+    .replace(/<table>([\s\S]*?)<\/table>/g,(_,inner)=>{
+      const heading=(inner.match(/<thead>([\s\S]*?)<\/thead>/)?.[1]||'').replace(/<[^>]+>/g,' ').trim().replace(/\s+/g,' ').slice(0,74).replace(/"/g,'&quot;');
+      return '<div class="table-wrap" tabindex="0" role="region" aria-label="표 '+(++count)+' · '+heading+' · 좌우로 스크롤"><table>'+inner+'</table></div>';
+    })
+    .replace(/<li><input disabled="" type="checkbox"> (.*?)<\/li>/g,'<li class="tick-line"><label class="check"><input type="checkbox"><span>$1</span></label></li>')
     .replace(/<img /g,'<img loading="lazy" ')
     .replace(/<a href="https?:/g,m=>'<a rel="noreferrer" href="'+m.split('"')[1]);
    lib[key(src)]={title,src,html};

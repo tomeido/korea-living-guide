@@ -3,6 +3,7 @@ const NAME='korea-living-guide-v3-';
 const CACHE=NAME+'__REVISION__';
 const URLS=__FILES__;
 const OPTIONAL=__OPTIONAL__;
+const HASHES=__MEDIA_HASHES__;
 const absolute=p=>new URL(p,self.registration.scope).href;
 const ASSETS=new Set([...URLS,...OPTIONAL].map(absolute));
 self.addEventListener('install',event=>{
@@ -14,9 +15,24 @@ self.addEventListener('install',event=>{
   await self.skipWaiting();
  })());
 });
+// Preserve the visitor's offline choice across text-only revisions.
+// Copy only matching published assets. Never fetch optional files in the background.
+async function copySavedMedia(key){
+ const older=await caches.open(key),latest=await caches.open(CACHE);
+ for(const path of OPTIONAL){
+  const url=absolute(path),stored=await older.match(url);
+  if(!stored||stored.status!==200||await latest.match(url))continue;
+  const hash=await crypto.subtle.digest('SHA-256',await stored.clone().arrayBuffer());
+  const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex===HASHES[path])await latest.put(url,stored);
+ }
+}
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
-  for(const key of await caches.keys())if(key.startsWith(NAME)&&key!==CACHE)await caches.delete(key);
+  for(const key of await caches.keys())if(key.startsWith(NAME)&&key!==CACHE){
+   try{await copySavedMedia(key)}catch{ /* Storage can be unavailable. Leave core instructions accessible. */ }
+   await caches.delete(key);
+  }
   await self.clients.claim();
  })());
 });

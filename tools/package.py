@@ -28,6 +28,8 @@ def worker(files):
     body=read('tools/worker.js').replace('__FILES__',json.dumps(assets,ensure_ascii=False,indent=1))
     optional=[s for s in files if s.endswith(('.mp4','.pdf'))]
     body=body.replace('__OPTIONAL__',json.dumps(optional,ensure_ascii=False,indent=1))
+    checksums={key:sha256((R/key).read_bytes()).hexdigest() for key in optional}
+    body=body.replace('__MEDIA_HASHES__',json.dumps(checksums,indent=1))
     h=sha256(body.encode())
     for key in assets+optional:h.update((R/key).read_bytes())
     write('sw.js',body.replace('__REVISION__',h.hexdigest()[:16]))

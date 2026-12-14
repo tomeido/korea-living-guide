@@ -15,12 +15,13 @@ const topics=[
  ['signal','Wifi','인터넷과 여가','일 · 독서 · 영화 · 안부 약속','통신 휴대폰 연락 전화 유튜브 게임 인터넷 영상']
 ];
 const toolList=[
- ['#sim','CloudSun','전기와 물은 며칠 버틸까','여섯 지역의 발전·강수 자료로 3년 시험'],
+ ['#sim','CloudSun','전기와 물은 며칠 버틸까','여섯 지역의 낮과 밤 · 발전·강수 3년 시험'],
  ['#sites','MapPinned','두 집 중 어디가 나을까','출입·수원·겨울·소음·생활 여건 점검'],
  ['#cost','Wallet','3년 동안 얼마가 들까','산촌집 다섯 가지와 이동수단 비교'],
  ['#pack','Backpack','며칠치를 준비할까','24시간부터 30일까지 물·식량·위생'],
  ['offgrid/index.html','BatteryCharging','30W급 소형 충전대','기존 USB 전원과 장보기 계산기'],
- ['calculator/index.html','Calculator','일반 주거 36개월','기존 원룸·빈집·신축과 교통비 계산기']
+ ['calculator/index.html','Calculator','일반 주거 36개월','기존 원룸·빈집·신축과 교통비 계산기'],
+ ['#trial','NotebookPen','사흘 사용 기록','실제로 쓴 전기와 물 · 보급 전 여유']
 ];
 const printList=[
  ['guide/print/first.pdf','Printer','냉장고에 붙이는 비상 행동표','A4 한 장 · 내 주소와 연락처 칸'],
@@ -62,11 +63,11 @@ function life(){
  return heading('혼자 조용히 살기','전기와 수도가 없는 산촌집을 기준으로, 한 가지씩 직접 확인해 보세요.')+'<div class="feature"><div><span class="eyebrow">처음이라면</span><h2>물과 겨울부터 확인하세요</h2><p>적법한 기존 집을 잠시 빌려 물을 재고 난방을 시험합니다. 전기와 가전은 그 뒤에 늘려도 됩니다.</p>'+btn('#read/start','세 단계 예산 보기','ArrowRight','green')+'</div><img src="guide/art/cabin.webp" alt="마당에 물통이 있고 지붕에 태양광 패널이 놓인 산촌집"></div>'+
  section('내게 필요한 주제',album())+
  section('집 크기와 배치 비교','<div class="plans">'+[6,10,15].map((n,k)=>'<a href="#read/inside/'+k+'"><img loading="lazy" src="guide/art/plan-'+n+'.svg" alt="'+n+'평 공간 배치"><b>'+n+'평 · '+['한 방에 담기','침실 분리','취미 공간'][k]+arrow()+'</b></a>').join('')+'</div>')+
- section('현장에 가기 전에',cards([toolList[1],toolList[0],toolList[2],['#read/field-build','HardHat','작은 전원과 급수대 조립','준비물과 시험 방법']],'pairs'));
+ section('현장에 가기 전에',cards([toolList[1],toolList[0],toolList[2],toolList[6],['#read/field-trial','ListChecks','집에서 하는 사흘 시험','준비 순서와 중단 조건'],['#read/field-build','HardHat','작은 전원과 급수대 조립','준비물과 시험 방법']],'pairs'));
 }
 function toolIndex(){return heading('내 상황으로 계산하기','개인 정보 없이 쓸 수 있습니다. 결과는 장비 구매 전 비교용입니다.')+cards(toolList,'pairs')+section('어떤 계산부터 할까요?',notice('정착지를 고르는 중이라면','두 집의 필수 조건을 먼저 확인하세요. 전기와 물을 시험하고 3년 예산에 실제 견적을 넣습니다.')+album(['start','energy']))}
-function filmGrid(n=6){
- return '<div class="film-grid">'+FILMS.slice(0,n).map(({id,title,seconds,summary})=>'<a href="#clip/'+id+'"><div class="thumb"><img src="guide/films/'+id+'.webp" alt="" loading="lazy"><span>'+icon('Play',19)+'</span><small>'+Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')+'</small></div><h3>'+title+'</h3><p>'+summary+'</p></a>').join('')+'</div>';
+function filmGrid(n=6,level='h3'){
+ return '<div class="film-grid">'+FILMS.slice(0,n).map(({id,title,seconds,summary})=>'<a href="#clip/'+id+'"><div class="thumb"><img src="guide/films/'+id+'.webp" alt="" loading="lazy"><span>'+icon('Play',19)+'</span><small>'+Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')+'</small></div><'+level+'>'+title+'</'+level+'><p>'+summary+'</p></a>').join('')+'</div>';
 }
 function clip(f){
  const {id,title,summary,lines,related}=f;
@@ -139,6 +140,7 @@ function savePage(){
  section('종이로 남기기',cards(printList,'pairs'))+
  section('미리 준비할 것','<p>영상 포함판에서도 외부 기관 원문과 전화 연결은 통신 상태에 따라 달라집니다. 대피소·길·연락처를 종이에 따로 적어 두세요.</p>');
 }
+const articleChecks=new Map();
 function read(key,which){
  const info=BOOKS[key],top=topics.find(t=>t[0]===key);
  const html=info.html;
@@ -146,21 +148,24 @@ function read(key,which){
  if(!blocks.length){blocks=['<h2>본문</h2>'+lead];lead=''}
  const body=blocks.map((piece,i)=>{
   const m=piece.match(/^<h2>([\s\S]*?)<\/h2>/);
-  return m?fold(m[1],piece.slice(m[0].length),i===first):piece;
+  if(!m)return piece;
+  const origin=m[1].match(/^<a [\s\S]*?<\/a>$/);
+  const title=origin?m[1].replace(/<[^>]*>/g,''):m[1];
+  return fold('<h2>'+title+'</h2>',(origin?'<p>관련 글 · '+m[1]+'</p>':'')+piece.slice(m[0].length),i===first);
  }).join('');
  const target=top?['life','산촌 생활']:['library','자료실'];
  const next=topics[(topics.findIndex(t=>t[0]===key)+1)%topics.length];
  const film=FILMS.find(f=>f.related==='read/'+key);
- return heading(info.title,'',target)+'<div class="reading"><article class="reader"><div class="lead">'+lead+'</div><div class="toolbar">'+act('expand','모두 펼치기','ListChecks')+act('print','인쇄','Printer')+'</div><div class="contents">'+body+'</div></article>'+
- '<aside><div class="side"><h2>함께 보기</h2>'+cards([...(film?[['#clip/'+film.id,'CirclePlay',film.title,'영상으로 보기']]:[]),[ '#read/'+next[0],next[1],next[2],next[3]],toolList[['land','inside','housing'].includes(key)?1:key==='food'?3:['start','budget'].includes(key)?2:0],['#library','BookOpen','전체 자료실','PDF와 자세한 설명']])+'<a class="source" href="https://github.com/tomeido/korea-living-guide/blob/main/'+info.src+'">GitHub에서 원문 보기 '+icon('ArrowUpRight',16)+'</a></div></aside></div>';
+ return heading(info.title,'',target)+'<div class="reading"><article class="reader"><div class="lead">'+lead+'</div><div class="toolbar">'+act('expand','모두 펼치기','ListChecks')+act('print','인쇄','Printer')+'</div>'+(html.includes('tick-line')?'<p class="hint noprint">항목을 누르면 표시됩니다. 같은 탭에서 글을 옮겨 다녀도 유지됩니다. 새로고침하기 전에 인쇄하세요.</p>':'')+'<div class="contents">'+body+'</div></article>'+
+ '<aside><div class="side"><h2>함께 보기</h2>'+cards([...(film?[['#clip/'+film.id,'CirclePlay',film.title,'영상으로 보기']]:[]),[ '#read/'+next[0],next[1],next[2],next[3]],toolList[key==='field-trial'?6:['land','inside','housing'].includes(key)?1:key==='food'?3:['start','budget'].includes(key)?2:0],['#library','BookOpen','전체 자료실','PDF와 자세한 설명']])+'<a class="source" href="https://github.com/tomeido/korea-living-guide/blob/main/'+info.src+'">GitHub에서 원문 보기 '+icon('ArrowUpRight',16)+'</a></div></aside></div>';
 }
 function about(){
  const refs=ACTIONS.map(a=>[sourceOf(a[8]),a[1],a[3],(a[0]==='co'?'미국 CDC':a[0]==='no-water'?'도봉구 식용수 안내':'국민안전24')+' · 원문']);
  return heading('출처와 변경 기록','2026년 12월 15일에 확인한 자료를 바탕으로 개인이 만든 한국어 안내서입니다.')+
  notice('공식 구조 지침과 현장 판단이 먼저입니다.','현장 대피 명령과 당국의 수질·재난 안내를 따르세요. 이 안내서는 실시간 경보, 법적 허가, 수질 판정과 전기·건축 설계를 대신할 수 없습니다.')+
  section('재난 행동의 근거',cards(refs,'pairs')+'<p class="links"><a href="https://www.kdca.go.kr/bbs/kdca/263/305240/download.do#page=34">질병관리청 온열질환</a><a href="https://www.kdca.go.kr/bbs/kdca/46/311113/download.do">한랭질환</a><a href="https://www.cdc.gov/water-emergency/about/index.html">CDC 응급 식수</a><a href="https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health/environmental-health-in-emergencies/humanitarian-emergencies">WHO 재난 용수</a></p>')+
- section('조사와 계산',cards([['#read/method','Database','기상청·유럽연합 JRC 자료','2021~2023년 · 기상과 발전량'],['#read/sources','BookOpen','주거와 생활비 조사','가격·기간·제도 출처'],['#read/start','Wallet','추가 설비 예산','구매 예시와 가정 구분'],['guide/lucide-license.txt','PenLine','Lucide 아이콘','ISC · MIT 이용 조건']],'pairs'))+
- section('저장과 개인정보','<p>회원 가입·광고·별도 분석 도구가 없습니다. 큰 글씨와 대비 설정, 준비표와 후보지 선택은 사용 중인 브라우저에만 저장됩니다. 공용 기기에서는 점검을 마친 뒤 초기화하세요. 계산값은 화면을 나가면 사라지므로 CSV로 보관할 수 있습니다. 기기의 저장 정책에 따라 다시 열면 기록이 없을 수 있습니다.</p><p>웹 접속 시 호스팅 제공사인 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub의 개인정보 처리방침</a>이 적용됩니다. 외부 출처와 오류 신고는 인터넷이 필요합니다. 공개 이슈에는 주소, 전화번호와 개인 진료 정보를 쓰지 마세요.</p>')+
+ section('조사와 계산',cards([['#read/method','Database','기상청·유럽연합 JRC 자료','2021~2023년 · 시간별 발전과 강수'],['#read/sources','BookOpen','주거와 생활비 조사','가격·기간·제도 출처'],['#read/start','Wallet','추가 설비 예산','구매 예시와 가정 구분'],['guide/lucide-license.txt','PenLine','Lucide 아이콘','ISC · MIT 이용 조건']],'pairs'))+
+ section('저장과 개인정보','<p>회원 가입·광고·별도 분석 도구가 없습니다. 큰 글씨와 대비 설정, 준비표와 후보지 선택, 사흘 사용 기록은 사용 중인 브라우저에만 저장됩니다. 공용 기기에서는 점검을 마친 뒤 초기화하세요. 전기·물 시험과 3년 예산은 같은 탭에서 마지막으로 계산한 값만 임시로 기억합니다. 새로고침하거나 창을 닫기 전에 CSV로 보관하세요. 기기의 저장 정책에 따라 다시 열면 기록이 없을 수 있습니다.</p><p>웹 접속 시 호스팅 제공사인 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub의 개인정보 처리방침</a>이 적용됩니다. 외부 출처와 오류 신고는 인터넷이 필요합니다. 공개 이슈에는 주소, 전화번호와 개인 진료 정보를 쓰지 마세요.</p>')+
  section('변경 기록','<p><b>2026.12.15 · 웹 공개판</b>　재난 행동 11종과 음성, 산촌집 설계와 3년 시험, 인쇄물 3종과 영상 6편을 추가했습니다. 기존 50쪽 주거 조사와 26쪽 자립 안내서, 두 계산기는 같은 주소에 보관합니다.</p>'+btn('https://github.com/tomeido/korea-living-guide/issues/new','오류 알리기','ExternalLink'));
 }
 function searchPage(q=''){
@@ -206,12 +211,12 @@ function render(){
  else if(page==='act'&&emergencyData){body=emergency(emergencyData);active='now'}
  else if(page==='life'){body=life();active='life'}
  else if(page==='tools'){body=toolIndex();active='tools'}
- else if(['pack','sites','sim','cost'].includes(page)){body=Calcs[page]();active='tools'}
+ else if(['pack','sites','sim','cost','trial'].includes(page)){body=Calcs[page]();active='tools'}
  else if(page==='read'&&Object.hasOwn(BOOKS,k)){body=read(k,sub);active=topics.some(t=>t[0]===k)?'life':'library'}
  else if(page==='find'){body=searchPage(k||'')}
  else {
    active='library';
-   body=page==='library'?library():page==='save'?savePage():page==='about'?about():page==='films'?heading('영상으로 배우기','1~3분 안에 핵심부터 듣고 자세한 글로 이어 갑니다.',['library','자료실'])+filmGrid():page==='clip'&&f?clip(f):displayError+btn('#home','처음으로','House');
+   body=page==='library'?library():page==='save'?savePage():page==='about'?about():page==='films'?heading('영상으로 배우기','1~3분 안에 핵심부터 듣고 자세한 글로 이어 갑니다.',['library','자료실'])+filmGrid(6,'h2'):page==='clip'&&f?clip(f):displayError+btn('#home','처음으로','House');
  }
  document.querySelectorAll('video,audio').forEach(node=>node.pause());
  app.innerHTML=body;
@@ -226,6 +231,13 @@ function render(){
  if($('#expand'))$('#expand').onclick=()=>{
   const ds=$$('.contents details'),open=!ds.every(x=>x.open);ds.forEach(x=>x.open=open);$('#expand').innerHTML=icon('ListChecks')+(open?'모두 접기':'모두 펼치기');
  };
+ if(page==='read'){
+  const ticks=$$('.reader .tick-line input'),checklist=articleChecks.get(k)||[];
+  ticks.forEach((el,i)=>{
+   el.checked=!!checklist[i];
+   el.onchange=()=>articleChecks.set(k,ticks.map(n=>n.checked));
+  });
+ }
  $$('.reader img').forEach(img=>{
   img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-pressed','false');
   img.onclick=()=>{img.setAttribute('aria-pressed',String(img.classList.toggle('fullsize')))};
@@ -246,6 +258,7 @@ function render(){
    }
  }
  if(Calcs.init[page]&&Object.hasOwn(Calcs.init,page))Calcs.init[page]();
+ watchTables();
  if(current||page!=='home')app.focus({preventScroll:true});
  current=link;window.scrollTo(0,0);
  if(page==='find')$('#query').focus({preventScroll:true});

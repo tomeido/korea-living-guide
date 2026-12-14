@@ -48,4 +48,6 @@
 
 매일 20L를 쓰고 20L를 받으면 한 번 비운 통이 다시 차지 않습니다. 하루 28L를 실제로 안정 공급할 수 있으면 8L씩 남으므로 160L를 다시 채우는 데 20일 걸립니다. **다음 단수까지 남은 날과 비교하세요.**
 
-시판 생수는 표시된 보관 조건과 기한을 따릅니다. 직접 담은 비상용 안전수는 날짜를 적고 CDC 보관 안내의 6개월 교체 기준을 참고합니다. 오염 의심 때는 즉시 폐기합니다. [CDC 보관 안내](https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html) · [빗물의 위험](https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html) · [단수 행동](../../index.html#act/no-water)
+장기 절약 예시에서 안전한 물 20L를 매일 전부 산다면 한 달에 약 600L를 옮겨야 합니다. 3년간 물값만 [약 361만 원으로 계산한 예](https://tomeido.github.io/korea-living-guide/#read/method/4)가 있습니다. 폭설·단수 때도 받을 수 있는 수단을 따로 확인하세요.
+
+시판 생수는 표시된 보관 조건과 기한을 따릅니다. 직접 담은 비상용 안전수는 날짜를 적고 CDC 보관 안내의 6개월 교체 기준을 참고합니다. 오염 의심 때는 즉시 폐기합니다. [CDC 보관 안내](https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html) · [빗물의 위험](https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html) · [단수 행동](https://tomeido.github.io/korea-living-guide/#act/no-water)

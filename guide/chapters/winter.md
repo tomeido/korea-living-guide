@@ -36,4 +36,4 @@
 
 ## 집을 떠날 기준
 
-실내를 안전하게 유지하지 못하거나, 연료가 오기 전에 바닥나거나, 대피로가 곧 막힐 때는 **밝을 때 먼저 이동**합니다. [한파 행동](../../index.html#act/cold) · [일산화탄소 의심](../../index.html#act/co) · [CDC 일산화탄소 안내](https://www.cdc.gov/carbon-monoxide/about/index.html) · [난방기 점검과 공공자료](../../docs/heating.md)
+실내를 안전하게 유지하지 못하거나, 연료가 오기 전에 바닥나거나, 대피로가 곧 막힐 때는 **밝을 때 먼저 이동**합니다. [한파 행동](https://tomeido.github.io/korea-living-guide/#act/cold) · [일산화탄소 의심](https://tomeido.github.io/korea-living-guide/#act/co) · [CDC 일산화탄소 안내](https://www.cdc.gov/carbon-monoxide/about/index.html) · [난방기 점검과 공공자료](../../docs/heating.md)
